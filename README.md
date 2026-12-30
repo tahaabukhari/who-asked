@@ -1,11 +1,15 @@
 # Who Asked?
 
+![The home page, with seven suspects against a yellow wall](docs/home.png)
+
 A quiz party game for 3 to 30 people on their phones. One person makes a room, and the rest join with its four-letter code. Everyone writes two questions. The room answers each one, then guesses who asked it.
 
 - **1 point** for the right answer
 - **1 point** for picking the right suspect
 
 You can't score on your own question, so tap an answer anyway and look innocent.
+
+![Lobby, question, guess, reveal and final score on a phone](docs/game.png)
 
 Semester project for Cloud Computing (DS, 7th semester). It runs on the new AWS Amplify, which hosts the website and the Postgres database.
 
