@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.amplify/
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# local backend state and secrets: never commit these
+.env*
+!.env.example
+.secrets/
+amplify.local.json
+
+.claude/

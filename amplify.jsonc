@@ -1,0 +1,19 @@
+{
+  "name": "who-asked",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Who Asked?",
+      // Players join with a room code and a name, so nobody can register an account.
+      "emailAndPassword": { "enabled": true, "disableSignUp": true }
+    }
+  },
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
