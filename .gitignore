@@ -12,3 +12,6 @@ npm-debug.log*
 amplify.local.json
 
 .claude/
+
+# the report has names in it and is handed in separately
+/report/
