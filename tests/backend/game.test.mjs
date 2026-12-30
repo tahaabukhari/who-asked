@@ -20,10 +20,14 @@ describe('a full game', () => {
       assert.equal(views.filter((v) => v.mine).length, 1)
       assert.equal(author.name, views[0].prompt.split(' ')[0])
       const [first, second] = players.filter((p) => p !== author)
+      const { options } = views[0]
+      assert.deepEqual([...options].sort(), ['Also wrong', 'Right', 'Wrong'])
+      const [right, wrong] = [options.indexOf('Right') + 1, options.indexOf('Wrong') + 1]
+      const counts = options.map((_, i) => Number(i + 1 === right || i + 1 === wrong))
 
       // first: right answer, right guess. second: wrong answer, wrong guess. author: a perfect bluff.
       await Promise.all([
-        pick(first, turn, { p_answer: 1 }), pick(second, turn, { p_answer: 2 }), pick(author, turn, { p_answer: 1 }),
+        pick(first, turn, { p_answer: right }), pick(second, turn, { p_answer: wrong }), pick(author, turn, { p_answer: right }),
       ])
       assert.equal((await state(host)).phase, 'guess', 'moves on once everyone has answered')
       await Promise.all([
@@ -34,8 +38,8 @@ describe('a full game', () => {
       const reveal = await state(host)
       assert.equal(reveal.phase, 'reveal')
       assert.equal(reveal.authorId, author.id)
-      assert.equal(reveal.correct, 1)
-      assert.deepEqual(reveal.answerCounts, [1, 1, 0], "the author's bluff is not counted")
+      assert.equal(reveal.correct, right)
+      assert.deepEqual(reveal.answerCounts, counts, "the author's bluff is not counted")
       assert.deepEqual(reveal.guessCounts, { [author.id]: 1, [first.id]: 1 })
       for (const p of reveal.players) assert.equal(p.points, expected.get(p.id))
       await rpc('next_question', { p_token: host.token, p_turn: turn })
@@ -70,6 +74,16 @@ describe('a full game', () => {
 })
 
 describe('fair play', () => {
+  test('shuffles the options, because people type the right one first', async () => {
+    const places = await Promise.all(Array.from({ length: 24 }, async () => {
+      const [host] = await lobby()
+      await rpc('start_game', { p_token: host.token })
+      return (await state(host)).options.indexOf('Right')
+    }))
+    // the chance that 24 fair shuffles miss one of the 3 places is about 1 in 5,600
+    assert.equal(new Set(places).size, 3)
+  })
+
   test('only the first tap counts', async () => {
     const [host, a, b] = await lobby()
     await rpc('start_game', { p_token: host.token })

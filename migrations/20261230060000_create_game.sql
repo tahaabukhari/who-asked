@@ -276,16 +276,26 @@ begin
 
   -- With a limit, take one question from everyone before a second from anyone.
   with ranked as (
-    select id, row_number() over (partition by author_id order by random()) as nth
+    select id, options, correct, row_number() over (partition by author_id order by random()) as nth
       from private.questions where room_id = v_me.room_id
   ), chosen as (
     -- greatest() skips nulls, so a missing limit has to stay outside it
-    select id from ranked order by nth, random()
+    select * from ranked order by nth, random()
      limit case when p_turns is not null then greatest(p_turns, 3) end
   ), shuffled as (
-    select id, row_number() over (order by random()) as turn from chosen
+    -- Options are shuffled too, because most people type the right one first.
+    select c.id, row_number() over (order by random()) as turn, o.options,
+           array_position(o.old_places, c.correct::bigint) as correct
+      from chosen c
+      cross join lateral (
+        select array_agg(option order by r) as options, array_agg(place order by r) as old_places
+          from (select option, place, random() as r
+                  from unnest(c.options) with ordinality as u (option, place)) as mixed
+      ) o
   )
-  update private.questions q set turn = s.turn from shuffled s where s.id = q.id;
+  update private.questions q
+     set turn = s.turn, options = s.options, correct = s.correct
+    from shuffled s where s.id = q.id;
   get diagnostics v_turns = row_count;
 
   update private.rooms
