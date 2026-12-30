@@ -110,7 +110,7 @@ function Reveal({ room, token, refresh }: { room: RevealState; token: string | n
         )}
         <LineUp players={room.players} highlight={room.authorId} picked={room.mine ? null : room.myGuess} label="Who got the blame"
           show={(p) => p.id === room.authorId || votes(p.id) > 0}
-          note={(p) => (votes(p.id) ? `Blamed by ${votes(p.id)}` : 'Nobody guessed')} />
+          note={(p) => (votes(p.id) ? `Blamed by ${votes(p.id)}` : 'Blamed by 0')} />
       </section>
       <section>
         <h2>How everyone answered</h2>

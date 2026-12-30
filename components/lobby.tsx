@@ -22,7 +22,7 @@ function QrCode({ text }: { text: string }) {
 export function Lobby({ room, token, refresh }: { room: LobbyState; token: string | null; refresh: () => void }) {
   const { busy, error, run } = useAction(refresh)
   const [limit, setLimit] = useState(0)
-  const [copied, setCopied] = useState(false)
+  const [copyLabel, setCopyLabel] = useState('Copy invite link')
   const { me, players } = room
   const link = `${location.origin}/room/${room.code}`
   const total = players.reduce((sum, p) => sum + p.written, 0)
@@ -42,11 +42,11 @@ export function Lobby({ room, token, refresh }: { room: LobbyState; token: strin
           <p>Room code</p>
           <h1 className="code">{room.code}</h1>
           {me && (
-            <button className="quiet" type="button" onClick={async () => {
-              await navigator.clipboard.writeText(link)
-              setCopied(true)
+            <button className="quiet" type="button" onClick={() => {
+              navigator.clipboard.writeText(link)
+                .then(() => setCopyLabel('Link copied'), () => setCopyLabel('Could not copy. Share the code.'))
             }}>
-              {copied ? 'Link copied' : 'Copy invite link'}
+              {copyLabel}
             </button>
           )}
         </div>
@@ -105,6 +105,7 @@ export function Lobby({ room, token, refresh }: { room: LobbyState; token: strin
             {total >= 3 && <p className="muted">{count(turns, 'question')}, about {Math.max(1, Math.round(turns * 0.7))} min.</p>}
           </>
         )}
+        {me?.host && <a href={`/room/${room.code}?screen=1`} target="_blank">Show this room on a big screen</a>}
         {me && (
           <button className="link" type="button" disabled={busy} onClick={() => run(async () => {
             await rpc('remove_player', { p_token: token, p_player_id: me.id })

@@ -99,7 +99,7 @@ input::placeholder { color: #767089; }
 /* lobby */
 .invite { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
 .invite .board { flex: 1 1 15rem; border: 3px solid var(--ink); gap: 0.5rem; justify-items: start; }
-.code { font-size: clamp(4rem, 20vw, 6.5rem); letter-spacing: 0.06em; }
+.code { font-size: clamp(4rem, 20vw, 6.5rem); letter-spacing: 0.06em; padding-bottom: 0.08em; }
 .qr { display: block; width: 9rem; padding: 0.6rem; background: var(--paper); border-radius: 0.6rem; fill: var(--ink); shape-rendering: crispEdges; }
 .big-screen .qr { width: 15rem; }
 .invite figcaption { margin-top: 0.4rem; font-weight: 700; text-align: center; }
