@@ -84,15 +84,18 @@ if (target !== 'load') {
   }))
 } else {
   const [rooms, size] = [Number(a ?? 10), Number(b ?? 10)]
-  const seats = (await Promise.all(Array.from({ length: rooms }, async () => {
+  const seats = []
+  const fill = async () => {
     const host = await rpc('create_room', { p_name: 'Host' })
     const others = await Promise.all(Array.from({ length: size - 1 }, (_, i) =>
       rpc('join_room', { p_code: host.code, p_name: `Bot ${i + 1}` })))
     const all = [host, ...others]
     await Promise.all(all.map((seat, i) => write(seat.token, i)))
     await rpc('start_game', { p_token: host.token })
-    return all
-  }))).flat()
+    seats.push(...all)
+  }
+  // Five rooms at a time, because only the play is being measured.
+  for (let i = 0; i < rooms; i += 5) await Promise.all(Array.from({ length: Math.min(5, rooms - i) }, fill))
 
   times.length = 0
   failures.clear()
