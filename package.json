@@ -11,8 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test tests/unit",
-    "test:backend": "node --test tests/backend"
+    "test": "node --experimental-strip-types --test \"tests/unit/*.test.mjs\"",
+    "test:backend": "node --test \"tests/backend/*.test.mjs\""
   },
   "dependencies": {
     "next": "^16.5.3",
