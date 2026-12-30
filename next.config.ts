@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 
 const config: NextConfig = {
   poweredByHeader: false,
+  agentRules: false,
   // Amplify sets both values for every build. They are public by design: the key
   // only allows what the grants in migrations/ allow.
   env: {
