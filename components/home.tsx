@@ -30,7 +30,7 @@ export function Home() {
 
       <div className="scene">
         <div className="crowd">
-          {[0, 1, 2, 3, 4, 6, 5].map((i) => <Suspect key={i} index={i} />)}
+          {[9, 1, 6, 0, 3, 7, 5].map((i) => <Suspect key={i} index={i} />)}
         </div>
         <form className="board" onSubmit={(e) => {
           e.preventDefault()

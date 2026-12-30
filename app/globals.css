@@ -58,24 +58,34 @@ input::placeholder { color: #767089; }
 
 /* the line-up */
 .suspect { display: block; width: auto; transition: filter 0.3s; }
+.suspect .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; animation-delay: inherit; }
+@keyframes blink { 0%, 96%, 100% { transform: none; } 98% { transform: scaleY(0.08); } }
 .line-up {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 1.25rem 0.75rem;
   margin-inline: calc(50% - 50vw); padding: 1rem max(1rem, 50vw - 23rem);
   background: repeating-linear-gradient(to top, transparent 0 calc(var(--row) - 3px), var(--line) calc(var(--row) - 3px) var(--row));
 }
-.line-up li, .line-up li > button { display: grid; justify-items: center; }
+.line-up li, .line-up li > button { display: grid; justify-items: center; align-content: end; }
+.line-up .suspect, .tag { grid-area: 1 / 1; }
+.line-up .hand { display: none; } /* the hands on the name board replace these */
 .line-up li { width: 6.25rem; font-size: 0.7rem; transition: scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); transform-origin: bottom; }
 .line-up li > button { width: 100%; padding: 0; background: none; border: 0; border-radius: 0.75rem; }
 .tag {
-  max-width: 100%; margin-top: -0.35rem; padding: 0.25rem 0.55rem; z-index: 1;
-  background: var(--paper); border: 2px solid var(--ink); border-radius: 0.35rem;
+  position: relative; align-self: end; min-width: 4.5rem; max-width: 100%; margin-bottom: 0.8rem; padding: 0.15rem 0.7rem;
+  background: var(--paper); border-radius: 0.4rem; box-shadow: 0 0.2rem 0 rgb(29 26 61 / 0.2);
   font-size: 0.9375rem; font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
 }
+.tag[data-long] { font-size: 0.78rem; }
+.tag::before, .tag::after { content: ''; position: absolute; top: -0.3rem; width: 0.65rem; height: 0.8rem; background: var(--skin); border-radius: 1rem; }
+.tag::before { left: 0.1rem; }
+.tag::after { right: 0.1rem; }
 .note { display: grid; justify-items: center; min-height: 1.4rem; margin-top: 0.3rem; padding-inline: 0.4rem; background: var(--wall); font-size: 0.875rem; font-weight: 700; text-align: center; }
 .note:empty { background: none; }
 .line-up button:hover:not(:disabled) .tag, .line-up [data-picked] .tag { background: var(--ink); color: var(--paper); }
+.line-up:has([data-picked]):not([data-revealed]) li:not([data-picked]) .tag { --skin: #b9b4ac; }
 .line-up:has([data-picked]):not([data-revealed]) li:not([data-picked]) .suspect { filter: grayscale(1) brightness(1.15) contrast(0.7); }
 /* the culprit steps forward, and the colour drains from everyone else */
+.line-up[data-revealed] li:not([data-highlight]) .tag { --skin: #b9b4ac; }
 .line-up[data-revealed] li:not([data-highlight]) .suspect { filter: grayscale(1) brightness(1.15) contrast(0.7); }
 .line-up[data-revealed] li:not([data-highlight]) { scale: 0.9; }
 .line-up[data-revealed] li[data-highlight] { scale: 1.2; margin: 1.25rem 0.5rem 0; }
@@ -86,7 +96,7 @@ input::placeholder { color: #767089; }
 .lede { max-width: 32ch; font-size: 1.3rem; line-height: 1.35; }
 .scene { margin-top: 0.5rem; }
 .crowd {
-  display: flex; justify-content: center; align-items: end; gap: 0.5rem; overflow: hidden;
+  display: flex; justify-content: center; align-items: end; overflow: hidden; padding-top: 1rem;
   margin-inline: calc(50% - 50vw); font-size: clamp(0.7rem, 2.9vw, 1.2rem); border-bottom: 0.35rem solid var(--ink);
   background: repeating-linear-gradient(to top, transparent 0 calc(var(--row) - 3px), var(--line) calc(var(--row) - 3px) var(--row));
 }
@@ -153,5 +163,5 @@ legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; }
 .offline { position: sticky; top: 0; z-index: 2; padding: 0.6rem 1rem; background: var(--bad); color: var(--paper); font-weight: 700; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { transition-duration: 0.01ms !important; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation: none !important; }
 }

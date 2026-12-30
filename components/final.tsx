@@ -17,7 +17,7 @@ export function Final({ room, token, refresh }: { room: FinalState; token: strin
     <main className="final">
       <h1><span dir="auto">{nameList(winners.map((p) => p.name))}</span> {winners.length > 1 ? 'share the win' : 'wins'}</h1>
       <LineUp players={room.players} highlight={winners.length === 1 ? winners[0].id : undefined} label="Final line-up"
-        note={(p) => count(p.points, 'point')} />
+        mood={(p) => (winners.some((w) => w.id === p.id) ? 'won' : undefined)} note={(p) => count(p.points, 'point')} />
       <ol className="scores">
         {ranked.map((p) => (
           <li key={p.id} data-me={p.id === room.me?.id || undefined}>
